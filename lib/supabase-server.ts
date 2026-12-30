@@ -25,6 +25,20 @@ export async function createServerSupabase() {
   })
 }
 
+// ─── Public instance (anon key, no cookies) ─────────────────────────────────
+// For public, read-only data (RLS public SELECT policies). Unlike
+// createServerSupabase() it never touches cookies(), so pages that use it can
+// be prerendered and cached with ISR instead of being forced dynamic.
+let _publicClient: ReturnType<typeof createClient> | null = null
+export function createPublicSupabase() {
+  if (!_publicClient) {
+    _publicClient = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    })
+  }
+  return _publicClient
+}
+
 // ─── Admin instance (bypasses RLS — server-side only, never expose to client) ─
 // Lazily initialised so module evaluation during build doesn't throw when env
 // vars are not yet injected by Vercel.
