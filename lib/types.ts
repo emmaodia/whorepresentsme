@@ -107,3 +107,74 @@ export interface OfficialNote {
   created_at:  string
   updated_at:  string
 }
+
+// ─── 2027 candidates (INEC final lists) ───────────────────────────────────────
+
+export type CandidateElectionType =
+  | 'presidential'
+  | 'senate'
+  | 'house_of_reps'
+  | 'governorship'
+  | 'state_assembly'
+
+export type CandidatePosition = 'candidate' | 'running_mate'
+export type CandidateStatus = 'nominated' | 'court_order' | 'withdrawn' | 'substituted' | 'disqualified'
+
+export interface CandidateSource {
+  id: number
+  election_type: CandidateElectionType
+  covers: string | null
+  title: string
+  published_on: string | null
+  url: string
+  row_count: number | null
+}
+
+export interface Candidate {
+  id: number
+  election_type: CandidateElectionType
+  election_date: string
+  state_id: number | null
+  state_name: string            // '' for presidential
+  constituency: string | null   // as printed by INEC
+  constituency_key: string      // normalised grouping key
+  ticket_no: number
+  position: CandidatePosition
+  full_name: string             // as printed (SURNAME OTHER NAMES); '' when withheld
+  party_id: number | null
+  party_code: string
+  gender: Gender | null
+  age: number | null
+  age_raw: string | null
+  disability: string | null
+  qualifications: string | null
+  remarks: string | null
+  status: CandidateStatus
+  source_id: number | null
+  source_page: number | null
+}
+
+export interface CandidateWithRefs extends Candidate {
+  parties: Party | null
+  candidate_sources: CandidateSource | null
+}
+
+export interface CandidateElectionSummary {
+  election_type: CandidateElectionType
+  election_date: string
+  state_count: number
+  race_count: number
+  candidate_count: number
+  female_count: number
+  party_count: number
+}
+
+export interface CandidateStateSummary {
+  election_type: CandidateElectionType
+  state_id: number | null
+  state_name: string
+  race_count: number
+  candidate_count: number
+  female_count: number
+  party_count: number
+}
