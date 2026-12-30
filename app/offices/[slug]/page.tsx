@@ -1,4 +1,5 @@
 import { getOffice, ELECTIVE_OFFICES, LEVEL_LABELS } from '@/lib/data/elective-offices'
+import { getCandidateElectionForOffice } from '@/lib/data/candidate-elections'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -26,6 +27,7 @@ export default async function OfficePage({ params }: Props) {
   const office = getOffice(slug)
   if (!office) notFound()
 
+  const race = getCandidateElectionForOffice(office.slug)
   const relatedOffices = office.relatedOffices
     .map(s => ELECTIVE_OFFICES.find(o => o.slug === s))
     .filter(Boolean) as typeof ELECTIVE_OFFICES
@@ -178,8 +180,25 @@ export default async function OfficePage({ params }: Props) {
           </section>
         )}
 
+        {/* ── 2027 candidates ───────────────────────────────────────────── */}
+        {race && (
+          <Link
+            href={`/candidates/${race.slug}`}
+            className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-green-800 text-white rounded-xl px-5 py-4 hover:bg-green-700 transition-colors"
+          >
+            <div>
+              <p className="text-sm font-semibold mb-1">Who is running for this office in 2027?</p>
+              <p className="text-xs text-green-200">
+                Every candidate INEC has cleared for the {race.title.toLowerCase()}
+                {race.type === 'presidential' ? '' : ', by state and ' + race.seatLabel.toLowerCase()}.
+              </p>
+            </div>
+            <span className="text-sm whitespace-nowrap">See the candidates →</span>
+          </Link>
+        )}
+
         {/* ── CTAs ──────────────────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
           <Link
             href="/run-for-office"
             className="bg-green-800 text-white rounded-xl px-5 py-4 hover:bg-green-700 transition-colors"
