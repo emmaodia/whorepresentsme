@@ -1,5 +1,8 @@
-import { createServerSupabase, supabaseAdmin } from './supabase-server'
-import type { DirectoryFilters, OfficialWithRefs, Contribution, OfficialNote, NoteType } from './types'
+import { createServerSupabase, createPublicSupabase, supabaseAdmin } from './supabase-server'
+import type {
+  DirectoryFilters, OfficialWithRefs, Contribution, OfficialNote, NoteType,
+  CandidateElectionType, CandidateElectionSummary, CandidateStateSummary, CandidateWithRefs, CandidateSource,
+} from './types'
 
 // Columns fetched for every official listing / profile
 const OFFICIALS_SELECT = `
@@ -283,4 +286,86 @@ export async function deleteNote(id: string) {
     .delete()
     .eq('id', id)
   if (error) throw error
+}
+
+// ─── 2027 candidates (INEC final lists) ───────────────────────────────────────
+
+const CANDIDATES_SELECT = `
+  id, election_type, election_date, state_id, state_name, constituency, constituency_key,
+  ticket_no, position, full_name, party_id, party_code, gender, age, age_raw, disability,
+  qualifications, remarks, status, source_id, source_page,
+  parties ( id, name, abbreviation, color_hex ),
+  candidate_sources ( id, election_type, covers, title, published_on, url, row_count )
+`
+
+/** Per-election totals for the /candidates index. Empty until the data is loaded. */
+export async function getCandidateElectionSummaries(): Promise<CandidateElectionSummary[]> {
+  try {
+    const sb = createPublicSupabase()
+    const { data, error } = await sb.from('candidate_election_summary').select('*')
+    if (error) throw error
+    return (data ?? []) as CandidateElectionSummary[]
+  } catch (err) {
+    console.error('[getCandidateElectionSummaries]', err)
+    return []
+  }
+}
+
+/** Per-state totals for one election (states that have at least one race). */
+export async function getCandidateStateSummaries(electionType: CandidateElectionType): Promise<CandidateStateSummary[]> {
+  try {
+    const sb = createPublicSupabase()
+    const { data, error } = await sb
+      .from('candidate_state_summary')
+      .select('*')
+      .eq('election_type', electionType)
+      .order('state_name')
+    if (error) throw error
+    return (data ?? []) as CandidateStateSummary[]
+  } catch (err) {
+    console.error('[getCandidateStateSummaries]', err)
+    return []
+  }
+}
+
+/**
+ * Every candidate row for one election in one state (all constituencies).
+ * For the presidential election pass stateName = '' .
+ * Ordered so that tickets stay together: constituency, INEC serial, candidate before running mate.
+ */
+export async function getCandidatesForState(
+  electionType: CandidateElectionType,
+  stateName: string,
+): Promise<CandidateWithRefs[]> {
+  try {
+    const sb = createPublicSupabase()
+    const { data, error } = await sb
+      .from('candidates')
+      .select(CANDIDATES_SELECT)
+      .eq('election_type', electionType)
+      .eq('state_name', stateName)
+      .order('constituency_key')
+      .order('ticket_no')
+      .order('position')          // 'candidate' sorts before 'running_mate'
+    if (error) throw error
+    return (data ?? []) as unknown as CandidateWithRefs[]
+  } catch (err) {
+    console.error('[getCandidatesForState]', err)
+    return []
+  }
+}
+
+/** Source documents behind the candidate data, for the "about this data" footer. */
+export async function getCandidateSources(electionType?: CandidateElectionType): Promise<CandidateSource[]> {
+  try {
+    const sb = createPublicSupabase()
+    let q = sb.from('candidate_sources').select('*').order('id')
+    if (electionType) q = q.eq('election_type', electionType)
+    const { data, error } = await q
+    if (error) throw error
+    return (data ?? []) as CandidateSource[]
+  } catch (err) {
+    console.error('[getCandidateSources]', err)
+    return []
+  }
 }

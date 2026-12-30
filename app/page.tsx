@@ -75,10 +75,13 @@ export default async function HomePage() {
               </div>
               <p className="text-sm font-semibold text-gray-900 mb-1">{nextElection.title}</p>
               <p className="text-xs text-gray-500 mb-3">
-                Make sure you're registered and know who represents you.
+                Make sure you&apos;re registered and know who represents you.
               </p>
               <div className="flex gap-2 justify-center sm:justify-start flex-wrap">
-                <Link href="/election-timetable" className="text-xs bg-green-800 text-white px-3 py-1.5 rounded-md hover:bg-green-700 transition-colors">
+                <Link href="/candidates" className="text-xs bg-green-800 text-white px-3 py-1.5 rounded-md hover:bg-green-700 transition-colors">
+                  See the candidates
+                </Link>
+                <Link href="/election-timetable" className="text-xs text-green-700 border border-green-200 px-3 py-1.5 rounded-md hover:bg-green-100 transition-colors">
                   View timetable
                 </Link>
                 <Link href="/find" className="text-xs text-green-700 border border-green-200 px-3 py-1.5 rounded-md hover:bg-green-100 transition-colors">
@@ -99,6 +102,10 @@ export default async function HomePage() {
         {/* ── Voter education CTAs ────────────────────────────────────────── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
 
+          <Link href="/candidates" className="bg-green-800 border border-green-800 rounded-lg px-4 py-4 hover:bg-green-700 transition-colors col-span-2 sm:col-span-1">
+            <p className="text-sm font-semibold text-white mb-1">2027 candidates</p>
+            <p className="text-xs text-green-100">Every INEC-cleared candidate for President, Senate, House of Reps, Governor and State Assembly.</p>
+          </Link>
           <Link href="/find" className="bg-green-50 border border-green-100 rounded-lg px-4 py-4 hover:bg-green-100 transition-colors">
             <p className="text-sm font-semibold text-green-800 mb-1">Find my representatives</p>
             <p className="text-xs text-green-600">See who represents you at every level of government.</p>

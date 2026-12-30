@@ -1,13 +1,15 @@
 /**
  * Nigeria's election cycle.
  *
- * INEC publishes election timetables ahead of each cycle. The dates below
- * are based on the 2027 general election cycle (following 2023 pattern) and
- * off-cycle governorship elections (Anambra, Ekiti, Osun, Edo, Ondo) which
- * run 4 years after their respective swearing-in dates.
+ * 2027 general election dates are INEC's revised timetable (issued February
+ * 2026 after the Electoral Act 2026 replaced the 2022 Act):
+ *   Presidential + National Assembly ........ Saturday 16 January 2027
+ *   Governorship + State Houses of Assembly . Saturday 6 February 2027
  *
- * INEC announces exact dates ~18 months before. These are projected dates
- * that update as INEC publishes the official timetable.
+ * Off-cycle governorship elections (Anambra, Ekiti, Osun, Edo, Ondo, Bayelsa,
+ * Imo, Kogi) run four years after their respective swearing-in dates.
+ *
+ * Entries marked `projected: true` have not yet been fixed by INEC.
  */
 
 export type ElectionType =
@@ -40,64 +42,64 @@ export const ELECTION_TIMETABLE: ElectionEvent[] = [
     projected: false,
   },
   {
+    date: '2026-02-21',
+    type: 'fct-area-council',
+    title: 'FCT Area Council Elections',
+    description: 'Chairmen and councillors for the six FCT area councils. Held 21 February 2026.',
+    scope: 'FCT',
+    projected: false,
+  },
+  {
     date: '2026-06-20',
     type: 'governorship',
     title: 'Ekiti State Governorship Election',
-    description: 'Governor Oyebanji\'s term ends October 2026. Election held ~4 months prior.',
+    description: 'Held 20 June 2026. Governor Oyebanji re-elected for a second term.',
     scope: 'Ekiti State',
-    projected: true,
+    projected: false,
   },
   {
-    date: '2026-08-08',
+    date: '2026-08-15',
     type: 'governorship',
     title: 'Osun State Governorship Election',
-    description: 'Governor Adeleke\'s term ends November 2026. Election held ~3 months prior.',
+    description: 'Held 15 August 2026. Governor Adeleke re-elected for a second term.',
     scope: 'Osun State',
-    projected: true,
+    projected: false,
   },
 
   // ═══════════════════════════════════════════════════════════════════
   // 2027 GENERAL ELECTION CYCLE
   // ═══════════════════════════════════════════════════════════════════
   {
-    date: '2027-02-20',
+    date: '2027-01-16',
     type: 'presidential',
     title: 'Presidential Election',
-    description: 'Election for President and Vice President of Nigeria.',
+    description: 'Election for President and Vice President of Nigeria. Date fixed by INEC\'s revised timetable.',
     scope: 'Nationwide',
-    projected: true,
+    projected: false,
   },
   {
-    date: '2027-02-20',
+    date: '2027-01-16',
     type: 'national-assembly',
     title: 'National Assembly Elections',
-    description: 'Senate and House of Representatives elections held same day as presidential.',
+    description: 'Senate and House of Representatives elections held the same day as the presidential.',
     scope: 'Nationwide',
-    projected: true,
+    projected: false,
   },
   {
-    date: '2027-03-06',
+    date: '2027-02-06',
     type: 'governorship',
     title: 'Governorship Elections (28 States)',
     description: 'Governorship elections in all states except Anambra, Ekiti, Osun, Edo, Ondo, Bayelsa, Kogi, and Imo.',
     scope: '28 States',
-    projected: true,
+    projected: false,
   },
   {
-    date: '2027-03-06',
+    date: '2027-02-06',
     type: 'state-assembly',
     title: 'State House of Assembly Elections',
-    description: 'State House of Assembly elections held same day as governorship.',
+    description: 'State House of Assembly elections held the same day as the governorship polls.',
     scope: '36 States',
-    projected: true,
-  },
-  {
-    date: '2027-03-06',
-    type: 'fct-area-council',
-    title: 'FCT Area Council Elections',
-    description: 'Elections for chairmen and councillors of the 6 FCT area councils.',
-    scope: 'FCT',
-    projected: true,
+    projected: false,
   },
 
   // ═══════════════════════════════════════════════════════════════════
