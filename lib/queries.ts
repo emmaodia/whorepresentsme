@@ -355,6 +355,35 @@ export async function getCandidatesForState(
   }
 }
 
+/**
+ * Candidate rows for specific races (constituency keys) of one election in one state.
+ * Used by the ballot view, which knows exactly which districts a resident votes in.
+ */
+export async function getCandidatesForRaces(
+  electionType: CandidateElectionType,
+  stateName: string,
+  keys: string[],
+): Promise<CandidateWithRefs[]> {
+  if (keys.length === 0) return []
+  try {
+    const sb = createPublicSupabase()
+    const { data, error } = await sb
+      .from('candidates')
+      .select(CANDIDATES_SELECT)
+      .eq('election_type', electionType)
+      .eq('state_name', stateName)
+      .in('constituency_key', keys)
+      .order('constituency_key')
+      .order('ticket_no')
+      .order('position')
+    if (error) throw error
+    return (data ?? []) as unknown as CandidateWithRefs[]
+  } catch (err) {
+    console.error('[getCandidatesForRaces]', err)
+    return []
+  }
+}
+
 /** Source documents behind the candidate data, for the "about this data" footer. */
 export async function getCandidateSources(electionType?: CandidateElectionType): Promise<CandidateSource[]> {
   try {
