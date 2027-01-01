@@ -16,8 +16,11 @@ export default function CandidatesHeader({ width = 'max-w-4xl' }: { width?: stri
           </span>
         </Link>
         <div className="flex gap-2 text-xs">
-          <Link href="/candidates" className="text-green-700 border border-green-200 rounded px-2.5 sm:px-3 py-1.5 hover:bg-green-50 transition-colors">
-            2027 candidates
+          <Link href="/candidates/find" className="text-green-700 border border-green-200 rounded px-2.5 sm:px-3 py-1.5 hover:bg-green-50 transition-colors">
+            Find my candidates
+          </Link>
+          <Link href="/candidates" className="hidden sm:inline-block text-gray-500 hover:text-gray-700 py-1.5">
+            By office
           </Link>
           <Link href="/election-timetable" className="hidden sm:inline-block text-gray-500 hover:text-gray-700 py-1.5">
             Timetable
