@@ -47,6 +47,17 @@ export default async function CandidatesIndexPage() {
           </p>
         </div>
 
+        {/* ── Find my candidates ───────────────────────────────────────── */}
+        <Link href="/candidates/find" className="block bg-green-800 hover:bg-green-700 transition-colors rounded-2xl px-5 py-5 mb-6 text-white">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-base font-semibold">Find my candidates</p>
+              <p className="text-sm text-green-100 mt-0.5">Enter your address, pick your area or use your voter card code to see everyone running to represent you, and filter by party.</p>
+            </div>
+            <span className="shrink-0 text-sm font-medium bg-white text-green-800 rounded-lg px-3 py-2">Start →</span>
+          </div>
+        </Link>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
           <div className="bg-green-50 border border-green-100 rounded-xl p-4 flex items-center gap-4">
             <ElectionCountdown date="2027-01-16" size="md" />
